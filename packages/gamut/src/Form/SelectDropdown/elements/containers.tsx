@@ -162,7 +162,13 @@ const useSelectOnlyInput = (
   useLayoutEffect(() => {
     if (isSearchable !== false || !inputId) return;
 
-    const input = document.getElementById(inputId);
+    /*
+     * Match the <input> by tag, not just by id: when a consumer's id equals name, react-select's
+     * container carries the same id and getElementById would return the container instead.
+     */
+    const input = Array.from(document.getElementsByTagName('input')).find(
+      (element) => element.id === inputId
+    );
     const trigger =
       input?.parentElement?.closest<HTMLElement>('[role="combobox"]');
     if (!input || !trigger) return;

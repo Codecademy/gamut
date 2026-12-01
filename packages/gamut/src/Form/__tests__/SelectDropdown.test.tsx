@@ -145,6 +145,23 @@ describe('select-only combobox (isSearchable false)', () => {
     expect(hiddenInput).not.toHaveAttribute('role');
   });
 
+  it('keeps one combobox and a disabled hidden input when id matches name', () => {
+    // Mono passes the same value for id and name, so the container and the input share an id.
+    const { view } = renderView({
+      id: 'q-dropdown-0',
+      name: 'q-dropdown-0',
+      htmlFor: 'q-dropdown-0',
+      instanceId: 'q-dropdown-0',
+    });
+
+    expect(view.getAllByRole('combobox')).toHaveLength(1);
+    const hiddenInput = view.container.querySelector(
+      'input[aria-hidden="true"]'
+    );
+    expect(hiddenInput).toBeDisabled();
+    expect(hiddenInput).not.toHaveAttribute('role');
+  });
+
   it('lets consumer aria props override the trigger defaults', () => {
     const { view } = renderView({
       inputProps: { combobox: { 'aria-label': 'Custom label' } },
