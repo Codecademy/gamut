@@ -147,7 +147,6 @@ describe('select-only combobox (isSearchable false)', () => {
   });
 
   it('keeps one combobox and a disabled hidden input when id matches name', () => {
-    // Mono passes the same value for id and name, so the container and the input share an id.
     const { view } = renderView({
       id: 'q-dropdown-0',
       name: 'q-dropdown-0',

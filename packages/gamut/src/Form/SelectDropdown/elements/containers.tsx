@@ -385,7 +385,6 @@ export const CustomValueContainer = ({
         onMouseDown: handleMouseDown,
         role: 'combobox',
         tabIndex: isDisabled ? -1 : 0,
-        /* Last, so consumer data- and aria- props can override the defaults above, as before this change. */
         ...comboboxProps,
       }}
     />
