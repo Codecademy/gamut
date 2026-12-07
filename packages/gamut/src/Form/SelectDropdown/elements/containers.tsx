@@ -157,7 +157,8 @@ type SelectInstance = {
 
 const useSelectOnlyInput = (
   inputId: string | undefined,
-  isSearchable: boolean | undefined
+  isSearchable: boolean | undefined,
+  isDisabled: boolean | undefined
 ) => {
   useLayoutEffect(() => {
     if (isSearchable !== false || !inputId) return;
@@ -225,10 +226,42 @@ const useSelectOnlyInput = (
     };
 
     /*
+     * react-select renders a required <input> only while the select is empty. Its native
+     * validation focuses that input, which would put a text field in front of screen
+     * readers. Mark the trigger invalid while it exists, and move focus to the trigger.
+     */
+    let markedInvalid = false;
+    const syncRequiredState = () => {
+      const isMissing = container.querySelector('input[required]') !== null;
+      if (isMissing && !markedInvalid) {
+        trigger.setAttribute('aria-invalid', 'true');
+        markedInvalid = true;
+      } else if (!isMissing && markedInvalid) {
+        trigger.removeAttribute('aria-invalid');
+        markedInvalid = false;
+      }
+    };
+
+    /*
+     * Stop here so react-select's own focus handler on the input can't call focus() on its
+     * disabled dummy input after this moves focus to the trigger.
+     */
+    const redirectRequiredInputFocus = (event: Event) => {
+      if (event.target instanceof HTMLInputElement && event.target.required) {
+        event.stopPropagation();
+        trigger.focus();
+      }
+    };
+    container.addEventListener('focusin', redirectRequiredInputFocus);
+
+    /*
      * aria-expanded is set on the trigger in a later React commit than the listbox
      * mounts, so it has to be observed too, or the sync can run while it's still "false".
      */
-    const observer = new MutationObserver(syncActiveOption);
+    const observer = new MutationObserver(() => {
+      syncActiveOption();
+      syncRequiredState();
+    });
     observer.observe(container, {
       attributeFilter: ['aria-expanded', 'aria-selected'],
       attributes: true,
@@ -236,12 +269,16 @@ const useSelectOnlyInput = (
       subtree: true,
     });
     syncActiveOption();
+    syncRequiredState();
 
     return () => {
       observer.disconnect();
+      container.removeEventListener('focusin', redirectRequiredInputFocus);
       label?.removeEventListener('click', focusTrigger);
     };
-  }, [inputId, isSearchable]);
+    // react-select sets the input's disabled prop from isDisabled, so React removes the
+    // attribute we set when the select is re-enabled. Re-run to suppress the input again.
+  }, [inputId, isSearchable, isDisabled]);
 };
 
 /**
@@ -307,7 +344,7 @@ export const CustomValueContainer = ({
   } = rest.selectProps;
   const comboboxProps = inputProps?.combobox || {};
 
-  useSelectOnlyInput(inputId, isSearchable);
+  useSelectOnlyInput(inputId, isSearchable, isDisabled);
 
   if (isSearchable !== false || !inputId) {
     return <SelectDropdownElements.ValueContainer {...rest} />;

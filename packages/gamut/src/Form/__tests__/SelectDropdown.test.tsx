@@ -1,5 +1,6 @@
-import { setupRtl } from '@codecademy/gamut-tests';
+import { MockGamutProvider, setupRtl } from '@codecademy/gamut-tests';
 import { fireEvent } from '@testing-library/dom';
+import { render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { act, useState } from 'react';
 
@@ -162,6 +163,41 @@ describe('select-only combobox (isSearchable false)', () => {
     expect(hiddenInput).not.toHaveAttribute('role');
   });
 
+  it('suppresses the hidden input again after being re-enabled', () => {
+    const { view, update } = renderView({ isDisabled: true });
+
+    update({ isDisabled: false });
+
+    const hiddenInput = view.container.querySelector(
+      'input[aria-hidden="true"]'
+    );
+    expect(hiddenInput).toBeDisabled();
+    expect(hiddenInput).not.toHaveAttribute('role');
+  });
+
+  it('marks the trigger invalid while required and empty, and clears it after a selection', async () => {
+    const { view } = renderView({ required: true });
+    const combobox = view.getByRole('combobox');
+    expect(combobox).toHaveAttribute('aria-invalid', 'true');
+
+    await userEvent.click(combobox);
+    await userEvent.click(view.getByRole('option', { name: 'green' }));
+
+    expect(combobox).not.toHaveAttribute('aria-invalid');
+  });
+
+  it('moves focus from the required native input to the trigger', () => {
+    const { view } = renderView({ required: true });
+    const requiredInput =
+      view.container.querySelector<HTMLInputElement>('input[required]');
+
+    act(() => {
+      requiredInput?.focus();
+    });
+
+    expect(view.getByRole('combobox')).toHaveFocus();
+  });
+
   it('lets consumer aria props override the trigger defaults', () => {
     const { view } = renderView({
       inputProps: { combobox: { 'aria-label': 'Custom label' } },
@@ -296,6 +332,96 @@ describe('select-only combobox (isSearchable false)', () => {
       expect.objectContaining({ action: 'select-option' })
     );
     expect(view.getByRole('combobox')).toHaveTextContent('green');
+  });
+});
+
+describe('select-only combobox in a form', () => {
+  const renderInForm = (
+    props: Partial<React.ComponentProps<typeof SelectDropdown>> = {}
+  ) => {
+    const onSubmit = jest.fn((event: React.FormEvent<HTMLFormElement>) => {
+      event.preventDefault();
+    });
+    const view = render(
+      <MockGamutProvider>
+        <form data-testid="form" onSubmit={onSubmit}>
+          <label htmlFor="colors">Colour</label>
+          <SelectDropdown
+            id="colors"
+            isSearchable={false}
+            name="colors"
+            options={selectOptions}
+            {...props}
+          />
+          <button type="submit">Submit</button>
+        </form>
+      </MockGamutProvider>
+    );
+    const submittedValues = () =>
+      new FormData(view.getByTestId<HTMLFormElement>('form')).getAll('colors');
+    return { view, onSubmit, submittedValues };
+  };
+
+  it('submits the selected value with a non-searchable select', async () => {
+    const { view, submittedValues } = renderInForm();
+
+    await userEvent.click(view.getByRole('combobox'));
+    await userEvent.click(view.getByRole('option', { name: 'green' }));
+
+    expect(submittedValues()).toEqual(['green']);
+  });
+
+  it('submits the selected value with a searchable select', async () => {
+    const { view, submittedValues } = renderInForm({ isSearchable: true });
+
+    await userEvent.click(view.getByRole('combobox'));
+    await userEvent.click(view.getByRole('option', { name: 'green' }));
+
+    expect(submittedValues()).toEqual(['green']);
+  });
+
+  it('does not submit a value when disabled', async () => {
+    const { view, submittedValues } = renderInForm({
+      isDisabled: true,
+      value: { label: 'green', value: 'green' },
+    });
+
+    await userEvent.click(view.getByRole('button', { name: 'Submit' }));
+
+    expect(submittedValues()).toEqual([]);
+  });
+
+  it('focuses the trigger when its label is clicked', async () => {
+    const { view } = renderInForm();
+
+    await userEvent.click(view.getByText('Colour'));
+
+    expect(view.getByRole('combobox')).toHaveFocus();
+  });
+
+  it('moves focus to the trigger when native validation focuses the required input', () => {
+    const { view } = renderInForm({ required: true });
+    const form = view.getByTestId<HTMLFormElement>('form');
+    const requiredInput =
+      form.querySelector<HTMLInputElement>('input[required]');
+
+    expect(form.checkValidity()).toBe(false);
+
+    act(() => {
+      requiredInput?.focus();
+    });
+
+    expect(view.getByRole('combobox')).toHaveFocus();
+  });
+
+  it('keeps the form valid once a value is selected', async () => {
+    const { view } = renderInForm({ required: true });
+    const form = view.getByTestId<HTMLFormElement>('form');
+
+    await userEvent.click(view.getByRole('combobox'));
+    await userEvent.click(view.getByRole('option', { name: 'green' }));
+
+    expect(form.checkValidity()).toBe(true);
   });
 });
 
