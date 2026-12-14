@@ -582,7 +582,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-docgen-typescript</code>. Generation took <strong>6.2s</strong>.
+              Using <code>react-docgen-typescript</code>. Generation took <strong>4.6s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -34850,6 +34850,7 @@ const meta: TypeWithDeepControls&lt;Meta&lt;typeof SelectDropdown&gt;&gt; = {
     options: fruitOptions,
     disabled: false,
     isSearchable: false,
+    required: false,
     value: &#39;&#39;,
     &#39;aria-label&#39;: &#39;Select an option&#39;,
   },
@@ -35020,14 +35021,15 @@ export const FormGroupSelectDropdown: Story = {
     value: &#39;oh no&#39;,
     id: &#39;big-label&#39;,
     name: &#39;big-label&#39;,
+    required: true,
   },
   render: (args) =&gt; (
     &lt;Box height=&quot;15rem&quot;&gt;
       &lt;FormGroup
         htmlFor=&quot;big-label&quot;
-        isSoloField
         label=&quot;i am big label&quot;
         labelSize=&quot;large&quot;
+        required
       &gt;
         &lt;SelectDropdown {...args} /&gt;
       &lt;/FormGroup&gt;
@@ -36337,6 +36339,7 @@ export const Default: Story = {
         options={[]}
         disabled={false}
         isSearchable={false}
+        required={false}
         value=&quot;&quot;
         aria-label=&quot;Select an option&quot;
         translations={{ placeholder: &#39;all about that test&#39; }} /&gt;
@@ -36356,6 +36359,7 @@ export const Default: Story = {
         options={[&#39;wow&#39;, &#39;wowee&#39;, &#39;wooooooow&#39;]}
         disabled={false}
         isSearchable
+        required={false}
         value=&quot;&quot;
         aria-label=&quot;Select an option&quot;
         translations={{ placeholder: &#39;i am searchable, it is cool&#39; }} /&gt;
@@ -36374,6 +36378,7 @@ export const Default: Story = {
     options={[&#39;Disabled&#39;]}
     disabled
     isSearchable={false}
+    required={false}
     value=&quot;&quot;
     aria-label=&quot;Select an option&quot;
     translations={{ placeholder: &#39;Disabled&#39; }} /&gt;;</code></pre>
@@ -36392,6 +36397,7 @@ export const Default: Story = {
         options={[&#39;Small&#39;, &#39;Quite little&#39;]}
         disabled={false}
         isSearchable={false}
+        required={false}
         value=&quot;Quite little&quot;
         aria-label=&quot;Select an option&quot;
         error /&gt;
@@ -36411,6 +36417,7 @@ export const Default: Story = {
         options={[&#39;i am smol&#39;, &#39;yes I am!&#39;, &#39;:)&#39;, &#39;a&#39;, &#39;b&#39;, &#39;c&#39;]}
         disabled={false}
         isSearchable={false}
+        required={false}
         value=&quot;&quot;
         aria-label=&quot;Select an option&quot;
         size=&quot;small&quot;
@@ -36443,6 +36450,7 @@ export const Default: Story = {
         ]}
         disabled={false}
         isSearchable
+        required={false}
         value=&quot;&quot;
         aria-label=&quot;Select an option&quot;
         size=&quot;small&quot;
@@ -36457,13 +36465,14 @@ export const Default: Story = {
               
               
               <pre><code>const FormGroupSelectDropdown = () =&gt; &lt;Box height=&quot;15rem&quot;&gt;
-    &lt;FormGroup htmlFor=&quot;big-label&quot; isSoloField label=&quot;i am big label&quot; labelSize=&quot;large&quot;&gt;
+    &lt;FormGroup htmlFor=&quot;big-label&quot; label=&quot;i am big label&quot; labelSize=&quot;large&quot; required&gt;
         &lt;SelectDropdown
             id=&quot;big-label&quot;
             name=&quot;big-label&quot;
             options={[&#39;hello&#39;, &#39;hi&#39;, &#39;howdy&#39;]}
             disabled={false}
             isSearchable={false}
+            required
             value=&quot;oh no&quot;
             aria-label=&quot;Select an option&quot; /&gt;
     &lt;/FormGroup&gt;
@@ -36489,6 +36498,7 @@ export const Default: Story = {
             options={[&#39;Error&#39;, &#39;oh no&#39;, &#39;:(&#39;]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot;
             translations={{ placeholder: &#39;cry cry cry&#39; }} /&gt;
@@ -36528,6 +36538,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot; /&gt;
     &lt;/FormGroup&gt;
@@ -36565,6 +36576,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot; /&gt;
     &lt;/FormGroup&gt;
@@ -36605,6 +36617,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot; /&gt;
     &lt;/FormGroup&gt;
@@ -36641,6 +36654,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot; /&gt;
     &lt;/FormGroup&gt;
@@ -36690,6 +36704,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot; /&gt;
     &lt;/FormGroup&gt;
@@ -36737,6 +36752,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot;
             size=&quot;small&quot;
@@ -36785,6 +36801,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot; /&gt;
     &lt;/FormGroup&gt;
@@ -36837,6 +36854,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot;
             inputWidth=&quot;80px&quot;
@@ -36902,6 +36920,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot; /&gt;
     &lt;/FormGroup&gt;
@@ -36966,6 +36985,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot;
             multiple /&gt;
@@ -37002,6 +37022,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot;
             translations={{ placeholder: &#39;six is the magic number&#39; }} /&gt;
@@ -37038,6 +37059,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot;
             translations={{ placeholder: &#39;three is the magic number&#39; }}
@@ -37085,6 +37107,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot;
             inputWidth=&quot;150px&quot;
@@ -37139,6 +37162,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot;
             size=&quot;small&quot;
@@ -37189,6 +37213,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot;
             inputWidth=&quot;150px&quot;
@@ -37292,6 +37317,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot;
             multiple /&gt;
@@ -37546,6 +37572,7 @@ export const Default: Story = {
             options={[&#39;inspect me to see my inputProps&#39;, &#39;yes I am!&#39;, &#39;:)&#39;]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot;
             inputProps={{
@@ -37572,6 +37599,7 @@ export const Default: Story = {
         options={[&#39;Manzana&#39;, &#39;Plátano&#39;, &#39;Cereza&#39;]}
         disabled={false}
         isSearchable={false}
+        required={false}
         value=&quot;&quot;
         aria-label=&quot;Select an option&quot;
         multiple
@@ -37599,6 +37627,7 @@ export const Default: Story = {
         options={fruitOptions}
         disabled={false}
         isSearchable={false}
+        required={false}
         value=&quot;&quot;
         aria-label=&quot;Select an option&quot; /&gt;
 &lt;/Box&gt;;</code></pre>
@@ -77542,6 +77571,7 @@ const meta: TypeWithDeepControls&lt;Meta&lt;typeof SelectDropdown&gt;&gt; = {
     options: fruitOptions,
     disabled: false,
     isSearchable: false,
+    required: false,
     value: &#39;&#39;,
     &#39;aria-label&#39;: &#39;Select an option&#39;,
   },
@@ -77712,14 +77742,15 @@ export const FormGroupSelectDropdown: Story = {
     value: &#39;oh no&#39;,
     id: &#39;big-label&#39;,
     name: &#39;big-label&#39;,
+    required: true,
   },
   render: (args) =&gt; (
     &lt;Box height=&quot;15rem&quot;&gt;
       &lt;FormGroup
         htmlFor=&quot;big-label&quot;
-        isSoloField
         label=&quot;i am big label&quot;
         labelSize=&quot;large&quot;
+        required
       &gt;
         &lt;SelectDropdown {...args} /&gt;
       &lt;/FormGroup&gt;
@@ -79029,6 +79060,7 @@ export const Default: Story = {
         options={[]}
         disabled={false}
         isSearchable={false}
+        required={false}
         value=&quot;&quot;
         aria-label=&quot;Select an option&quot;
         translations={{ placeholder: &#39;all about that test&#39; }} /&gt;
@@ -79048,6 +79080,7 @@ export const Default: Story = {
         options={[&#39;wow&#39;, &#39;wowee&#39;, &#39;wooooooow&#39;]}
         disabled={false}
         isSearchable
+        required={false}
         value=&quot;&quot;
         aria-label=&quot;Select an option&quot;
         translations={{ placeholder: &#39;i am searchable, it is cool&#39; }} /&gt;
@@ -79066,6 +79099,7 @@ export const Default: Story = {
     options={[&#39;Disabled&#39;]}
     disabled
     isSearchable={false}
+    required={false}
     value=&quot;&quot;
     aria-label=&quot;Select an option&quot;
     translations={{ placeholder: &#39;Disabled&#39; }} /&gt;;</code></pre>
@@ -79084,6 +79118,7 @@ export const Default: Story = {
         options={[&#39;Small&#39;, &#39;Quite little&#39;]}
         disabled={false}
         isSearchable={false}
+        required={false}
         value=&quot;Quite little&quot;
         aria-label=&quot;Select an option&quot;
         error /&gt;
@@ -79103,6 +79138,7 @@ export const Default: Story = {
         options={[&#39;i am smol&#39;, &#39;yes I am!&#39;, &#39;:)&#39;, &#39;a&#39;, &#39;b&#39;, &#39;c&#39;]}
         disabled={false}
         isSearchable={false}
+        required={false}
         value=&quot;&quot;
         aria-label=&quot;Select an option&quot;
         size=&quot;small&quot;
@@ -79135,6 +79171,7 @@ export const Default: Story = {
         ]}
         disabled={false}
         isSearchable
+        required={false}
         value=&quot;&quot;
         aria-label=&quot;Select an option&quot;
         size=&quot;small&quot;
@@ -79149,13 +79186,14 @@ export const Default: Story = {
               
               
               <pre><code>const FormGroupSelectDropdown = () =&gt; &lt;Box height=&quot;15rem&quot;&gt;
-    &lt;FormGroup htmlFor=&quot;big-label&quot; isSoloField label=&quot;i am big label&quot; labelSize=&quot;large&quot;&gt;
+    &lt;FormGroup htmlFor=&quot;big-label&quot; label=&quot;i am big label&quot; labelSize=&quot;large&quot; required&gt;
         &lt;SelectDropdown
             id=&quot;big-label&quot;
             name=&quot;big-label&quot;
             options={[&#39;hello&#39;, &#39;hi&#39;, &#39;howdy&#39;]}
             disabled={false}
             isSearchable={false}
+            required
             value=&quot;oh no&quot;
             aria-label=&quot;Select an option&quot; /&gt;
     &lt;/FormGroup&gt;
@@ -79181,6 +79219,7 @@ export const Default: Story = {
             options={[&#39;Error&#39;, &#39;oh no&#39;, &#39;:(&#39;]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot;
             translations={{ placeholder: &#39;cry cry cry&#39; }} /&gt;
@@ -79220,6 +79259,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot; /&gt;
     &lt;/FormGroup&gt;
@@ -79257,6 +79297,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot; /&gt;
     &lt;/FormGroup&gt;
@@ -79297,6 +79338,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot; /&gt;
     &lt;/FormGroup&gt;
@@ -79333,6 +79375,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot; /&gt;
     &lt;/FormGroup&gt;
@@ -79382,6 +79425,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot; /&gt;
     &lt;/FormGroup&gt;
@@ -79429,6 +79473,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot;
             size=&quot;small&quot;
@@ -79477,6 +79522,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot; /&gt;
     &lt;/FormGroup&gt;
@@ -79529,6 +79575,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot;
             inputWidth=&quot;80px&quot;
@@ -79594,6 +79641,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot; /&gt;
     &lt;/FormGroup&gt;
@@ -79658,6 +79706,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot;
             multiple /&gt;
@@ -79694,6 +79743,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot;
             translations={{ placeholder: &#39;six is the magic number&#39; }} /&gt;
@@ -79730,6 +79780,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot;
             translations={{ placeholder: &#39;three is the magic number&#39; }}
@@ -79777,6 +79828,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot;
             inputWidth=&quot;150px&quot;
@@ -79831,6 +79883,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot;
             size=&quot;small&quot;
@@ -79881,6 +79934,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot;
             inputWidth=&quot;150px&quot;
@@ -79984,6 +80038,7 @@ export const Default: Story = {
             ]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot;
             multiple /&gt;
@@ -80238,6 +80293,7 @@ export const Default: Story = {
             options={[&#39;inspect me to see my inputProps&#39;, &#39;yes I am!&#39;, &#39;:)&#39;]}
             disabled={false}
             isSearchable={false}
+            required={false}
             value=&quot;&quot;
             aria-label=&quot;Select an option&quot;
             inputProps={{
@@ -80264,6 +80320,7 @@ export const Default: Story = {
         options={[&#39;Manzana&#39;, &#39;Plátano&#39;, &#39;Cereza&#39;]}
         disabled={false}
         isSearchable={false}
+        required={false}
         value=&quot;&quot;
         aria-label=&quot;Select an option&quot;
         multiple
@@ -80291,6 +80348,7 @@ export const Default: Story = {
         options={fruitOptions}
         disabled={false}
         isSearchable={false}
+        required={false}
         value=&quot;&quot;
         aria-label=&quot;Select an option&quot; /&gt;
 &lt;/Box&gt;;</code></pre>
