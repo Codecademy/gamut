@@ -1,3 +1,9 @@
+## 3.0.29 (2026-12-14)
+
+### 🧱 Updated Dependencies
+
+- Updated gamut to 74.0.2
+
 ## 3.0.28 (2026-11-02)
 
 ### 🧱 Updated Dependencies

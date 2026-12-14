@@ -1,3 +1,13 @@
+## 74.0.2 (2026-12-14)
+
+### 🩹 Fixes
+
+- Non-searchable SelectDropdown now exposes a select-only combobox, so screen readers no longer announce it as editable text. The trigger also announces `required` (aria-required) when the `required` prop is set, matching the searchable SelectDropdown. ([#3443](https://github.com/Codecademy/gamut/pull/3443))
+
+### ❤️ Thank You
+
+- cassie spain @dreamwasp
+
 ## 74.0.1 (2026-11-02)
 
 ### 🩹 Fixes
